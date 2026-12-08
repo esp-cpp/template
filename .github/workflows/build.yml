@@ -27,7 +27,12 @@ jobs:
         esp_idf_version: ${{ env.IDF_VERSION }}
         path: "."
         target: ${{ env.IDF_TARGET }}
+        # the second command saves the sizes the size delta step reports, so
+        # it does not build this commit again
+        command: 'idf.py build && idf.py size --format json2 --output-file build/idf_size.json'
 
+    # The base's sizes come from the build of the base commit on main (see
+    # package_main.yml, record: true); the base is built only if there is none.
     - name: Determine Size Delta
       uses: esp-cpp/esp-idf-size-delta@v1
       with:
@@ -37,3 +42,4 @@ jobs:
         idf_version: ${{ env.IDF_VERSION }}
         idf_component_manager: ${{ env.IDF_COMPONENT_MANAGER }}
         flash_total_override: ${{ env.FLASH_TOTAL_OVERRIDE }}
+        head_size_json: build/idf_size.json
