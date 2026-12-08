@@ -34,7 +34,7 @@ jobs:
     # The base's sizes come from the build of the base commit on main (see
     # package_main.yml, record: true); the base is built only if there is none.
     - name: Determine Size Delta
-      uses: esp-cpp/esp-idf-size-delta@feat/reuse-builds
+      uses: esp-cpp/esp-idf-size-delta@v1
       with:
         app_name: ${{ env.APP_NAME }}
         app_path: "."
