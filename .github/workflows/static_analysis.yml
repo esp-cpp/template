@@ -2,10 +2,18 @@ name: Static analysis
 
 on:
   # 'pull_request_target' allows this Action to also run on forked repositories
+  # NOTE: GitHub blocks this event in public repositories. Allow it for this workflow in
+  #       Settings > Actions > Policies, otherwise it ends with 'startup failure'
   # The output will be shown in PR comments (unless the 'force_console_print' flag is used)
   pull_request_target:
     branches:
       - "*"
+
+# The event above has a token of this repository, also when a pull request comes
+# from a fork. So let it only read the code, and write the comment
+permissions:
+  contents: read
+  pull-requests: write
 
 jobs:
   static_analysis:
@@ -14,6 +22,8 @@ jobs:
     steps:
     - name: Checkout repo
       uses: actions/checkout@v7
+      with:
+        persist-credentials: false
 
     - name: Run static analysis
       uses: esp-cpp/StaticAnalysis@master
